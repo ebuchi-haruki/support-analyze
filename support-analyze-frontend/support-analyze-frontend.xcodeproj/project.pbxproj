@@ -7,19 +7,19 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		F9454E922F8A763900F64CDB /* support analyze frontend.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "support analyze frontend.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F901AE122F8A857F0002A7E7 /* support-analyze-frontend.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "support-analyze-frontend.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		F9454E942F8A763900F64CDB /* support analyze frontend */ = {
+		F901AE142F8A857F0002A7E7 /* support-analyze-frontend */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "support analyze frontend";
+			path = "support-analyze-frontend";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		F9454E8F2F8A763900F64CDB /* Frameworks */ = {
+		F901AE0F2F8A857F0002A7E7 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -29,18 +29,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		F9454E892F8A763900F64CDB = {
+		F901AE092F8A857F0002A7E7 = {
 			isa = PBXGroup;
 			children = (
-				F9454E942F8A763900F64CDB /* support analyze frontend */,
-				F9454E932F8A763900F64CDB /* Products */,
+				F901AE142F8A857F0002A7E7 /* support-analyze-frontend */,
+				F901AE132F8A857F0002A7E7 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		F9454E932F8A763900F64CDB /* Products */ = {
+		F901AE132F8A857F0002A7E7 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F9454E922F8A763900F64CDB /* support analyze frontend.app */,
+				F901AE122F8A857F0002A7E7 /* support-analyze-frontend.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,64 +48,64 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		F9454E912F8A763900F64CDB /* support analyze frontend */ = {
+		F901AE112F8A857F0002A7E7 /* support-analyze-frontend */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F9454E9D2F8A763A00F64CDB /* Build configuration list for PBXNativeTarget "support analyze frontend" */;
+			buildConfigurationList = F901AE1D2F8A85800002A7E7 /* Build configuration list for PBXNativeTarget "support-analyze-frontend" */;
 			buildPhases = (
-				F9454E8E2F8A763900F64CDB /* Sources */,
-				F9454E8F2F8A763900F64CDB /* Frameworks */,
-				F9454E902F8A763900F64CDB /* Resources */,
+				F901AE0E2F8A857F0002A7E7 /* Sources */,
+				F901AE0F2F8A857F0002A7E7 /* Frameworks */,
+				F901AE102F8A857F0002A7E7 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				F9454E942F8A763900F64CDB /* support analyze frontend */,
+				F901AE142F8A857F0002A7E7 /* support-analyze-frontend */,
 			);
-			name = "support analyze frontend";
+			name = "support-analyze-frontend";
 			packageProductDependencies = (
 			);
-			productName = "support analyze frontend";
-			productReference = F9454E922F8A763900F64CDB /* support analyze frontend.app */;
+			productName = "support-analyze-frontend";
+			productReference = F901AE122F8A857F0002A7E7 /* support-analyze-frontend.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		F9454E8A2F8A763900F64CDB /* Project object */ = {
+		F901AE0A2F8A857F0002A7E7 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2610;
 				LastUpgradeCheck = 2610;
 				TargetAttributes = {
-					F9454E912F8A763900F64CDB = {
+					F901AE112F8A857F0002A7E7 = {
 						CreatedOnToolsVersion = 26.1.1;
 					};
 				};
 			};
-			buildConfigurationList = F9454E8D2F8A763900F64CDB /* Build configuration list for PBXProject "support analyze frontend" */;
+			buildConfigurationList = F901AE0D2F8A857F0002A7E7 /* Build configuration list for PBXProject "support-analyze-frontend" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = F9454E892F8A763900F64CDB;
+			mainGroup = F901AE092F8A857F0002A7E7;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = F9454E932F8A763900F64CDB /* Products */;
+			productRefGroup = F901AE132F8A857F0002A7E7 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				F9454E912F8A763900F64CDB /* support analyze frontend */,
+				F901AE112F8A857F0002A7E7 /* support-analyze-frontend */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		F9454E902F8A763900F64CDB /* Resources */ = {
+		F901AE102F8A857F0002A7E7 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -115,7 +115,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		F9454E8E2F8A763900F64CDB /* Sources */ = {
+		F901AE0E2F8A857F0002A7E7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -125,7 +125,7 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		F9454E9B2F8A763A00F64CDB /* Debug */ = {
+		F901AE1B2F8A85800002A7E7 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -189,7 +189,7 @@
 			};
 			name = Debug;
 		};
-		F9454E9C2F8A763A00F64CDB /* Release */ = {
+		F901AE1C2F8A85800002A7E7 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -246,7 +246,7 @@
 			};
 			name = Release;
 		};
-		F9454E9E2F8A763A00F64CDB /* Debug */ = {
+		F901AE1E2F8A85800002A7E7 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -278,7 +278,7 @@
 			};
 			name = Debug;
 		};
-		F9454E9F2F8A763A00F64CDB /* Release */ = {
+		F901AE1F2F8A85800002A7E7 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -313,25 +313,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		F9454E8D2F8A763900F64CDB /* Build configuration list for PBXProject "support analyze frontend" */ = {
+		F901AE0D2F8A857F0002A7E7 /* Build configuration list for PBXProject "support-analyze-frontend" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F9454E9B2F8A763A00F64CDB /* Debug */,
-				F9454E9C2F8A763A00F64CDB /* Release */,
+				F901AE1B2F8A85800002A7E7 /* Debug */,
+				F901AE1C2F8A85800002A7E7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F9454E9D2F8A763A00F64CDB /* Build configuration list for PBXNativeTarget "support analyze frontend" */ = {
+		F901AE1D2F8A85800002A7E7 /* Build configuration list for PBXNativeTarget "support-analyze-frontend" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F9454E9E2F8A763A00F64CDB /* Debug */,
-				F9454E9F2F8A763A00F64CDB /* Release */,
+				F901AE1E2F8A85800002A7E7 /* Debug */,
+				F901AE1F2F8A85800002A7E7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = F9454E8A2F8A763900F64CDB /* Project object */;
+	rootObject = F901AE0A2F8A857F0002A7E7 /* Project object */;
 }
