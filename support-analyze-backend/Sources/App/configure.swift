@@ -3,18 +3,22 @@ import Fluent
 import FluentPostgresDriver
 import Vapor
 
-public func configure(_ app: Application) throws {
-    // データベース接続設定（ここはそのまま）
-    app.databases.use(DatabaseConfigurationFactory.postgres(configuration: .init(
-        hostname: "localhost",
-        username: "vapor_username",
-        password: "vapor_password",
-        database: "vapor_database",
-        tls: .prefer(.init(caCertificates: .none))
-    )), as: .psql)
+// configures your application
+public func configure(_ app: Application) async throws {
+    // uncomment to serve files from /Public folder
+    // app.middleware.use(FileMiddleware(publicDirectory: app.directory.publicDirectory))
 
-    // マイグレーションの登録
-    // app.migrations.add(CreateTodo())  <-- この行を削除またはコメントアウト
-    
+    app.databases.use(DatabaseConfigurationFactory.postgres(configuration: .init(
+        hostname: Environment.get("DATABASE_HOST") ?? "localhost",
+        port: Environment.get("DATABASE_PORT").flatMap(Int.init(_:)) ?? SQLPostgresConfiguration.ianaPortNumber,
+        username: Environment.get("DATABASE_USERNAME") ?? "vapor_username",
+        password: Environment.get("DATABASE_PASSWORD") ?? "vapor_password",
+        database: Environment.get("DATABASE_NAME") ?? "vapor_database",
+        tls: .prefer(try .init(configuration: .clientDefault)))
+    ), as: .psql)
+
+    app.migrations.add(CreateTodo())
+
+    // register routes
     try routes(app)
 }
