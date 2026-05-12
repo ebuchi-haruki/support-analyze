@@ -19,6 +19,18 @@ public func configure(_ app: Application) async throws {
 
     // app.migrations.add(CreateTodo())
 
-    // register routes
+    // マイグレーションの登録
+    // app.migrations.add(CreateTodo())  <-- この行を削除またはコメントアウト
+
+    // app.migrations.add(...) が並んでいるところに追記
+    app.migrations.add(CreateTeam())
+    app.migrations.add(CreateUser())
+    app.migrations.add(CreateOpponentSchool())
+    app.migrations.add(CreateOpponentPitcher())
+    app.migrations.add(CreateOpponentBatter())
+    app.migrations.add(CreateGame())
+    app.migrations.add(CreatePitchLog())
+    app.migrations.add(CreateAIAnalysis())
+    
     try routes(app)
 }
