@@ -1,3 +1,4 @@
+import Fluent
 import Vapor
 
 func routes(_ app: Application) throws {
@@ -8,6 +9,6 @@ func routes(_ app: Application) throws {
     app.get("hello") { req async -> String in
         "Hello, world!"
     }
-    
-    // ここにあった TodoController 関連の行をすべて削除
+
+    // try app.register(collection: TodoController())
 }
