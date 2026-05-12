@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "SupportAnalyzeBackend",
+    name: "App",
     platforms: [
        .macOS(.v13)
     ],
@@ -18,7 +18,7 @@ let package = Package(
     ],
     targets: [
         .executableTarget(
-            name: "SupportAnalyzeBackend",
+            name: "App",
             dependencies: [
                 .product(name: "Fluent", package: "fluent"),
                 .product(name: "FluentPostgresDriver", package: "fluent-postgres-driver"),
@@ -29,9 +29,9 @@ let package = Package(
             swiftSettings: swiftSettings
         ),
         .testTarget(
-            name: "SupportAnalyzeBackendTests",
+            name: "AppTests",
             dependencies: [
-                .target(name: "SupportAnalyzeBackend"),
+                .target(name: "App"),
                 .product(name: "VaporTesting", package: "vapor"),
             ],
             swiftSettings: swiftSettings
