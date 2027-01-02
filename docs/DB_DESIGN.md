@@ -1,6 +1,6 @@
 # DB設計 v1.2
 
-最終更新: 2026-12-31  
+最終更新: 2027-01-02  
 状態: 提案。確定仕様ではない。  
 正本の見た目: Notion の [DB設計](https://app.notion.com/p/44757c42abd280d7a5f8d05fd3b65c4e)
 
@@ -25,8 +25,8 @@ v1.2 で、制約の矛盾、NULL を含む UNIQUE、打順履歴、二重参照
 - 1球記録にはコース、球速、打球方向も残す
 - 1球戻すは物理削除せず `is_cancelled`。取り消した連番は再利用しない
 - 二次対戦の関係は `room_relations` だけに持つ
-- 背番号は不明なら空。入っているときだけ一意
-- チームパスワードは、承認制でパスワードなしにするなら空にできる
+- 背番号は不明なら空。同じ部屋・同じ自チームマスタ内で同一番号を認める。重複時は保存し、UI で知らせる
+- チームパスワードは作成時に付けるかを選べる。なしなら空
 - アイコンは URL 保存
 
 ## テーブル一覧
@@ -77,7 +77,7 @@ v1.2 で、制約の矛盾、NULL を含む UNIQUE、打順履歴、二重参照
 - 自チーム集計は `game_recording_players.own_player_id` 経由
 - `game_lineups` は履歴。有効行だけ `UNIQUE (game_id, side, batting_order)`。DH の守備専用投手は `batting_order` NULL、`defensive_position=P`
 - `offline_drafts` は `UNIQUE NULLS NOT DISTINCT (user_id, device_id, draft_type, room_id, game_id)`
-- 背番号の一意制約は `deleted_at IS NULL AND number IS NOT NULL` の行だけ
+- 背番号に一意制約は付けない。同一番号は許す。重複の検知と通知は API / UI 側
 - イニング得点は有効な `pitch_logs.runs_scored` と `game_events.runs_scored` を合算する
 - `game_events` の `inning` と `is_bottom` は全行で必須。`runs_scored > 0` なら `scoring_side` も必須
 - 試合更新は `games.version` が一致したときだけ成功させる

@@ -1,10 +1,12 @@
 # API
 
-最終更新: 2026-12-31
+最終更新: 2027-01-02
 
 ベース URL（ローカル）: `http://localhost:8080`  
 形式: REST / JSON（予定）  
 認証: JWT（予定。未実装）
+
+パスは仮。実装時に確定する。詳細な完了条件は GitHub issues #12 〜 #53。DB は設計 v1.2 前提。
 
 ## develop に存在するもの
 
@@ -35,50 +37,98 @@
 処理: DTO decode → パスワードハッシュ → User 保存。  
 未実装: 入力チェック、email 重複時のエラー設計、レスポンスボディ、ログイン、JWT。
 
-## これから必要になりそうな API（未確定の草案）
+この試作はパスワードあり登録。v1.2 の仮定はメール + ワンタイムコード。
 
-実装前に [OPEN_DECISIONS.md](./OPEN_DECISIONS.md) を確認する。パスは仮。
+## これから作る API（issue 化済み）
 
-### 認証
+実装前に [OPEN_DECISIONS.md](./OPEN_DECISIONS.md) と #54 を確認する。スキーマ実装は #55。
 
-| Method | Path | 内容 |
-|--------|------|------|
-| POST | `/api/users/register` | 会員登録 |
-| POST | `/api/auth/login` | ログイン。JWT を返す |
-| GET | `/api/users/me` | ログイン中ユーザー |
+### 認証・ユーザー
+
+| Method | Path | issue |
+|--------|------|-------|
+| POST | `/api/auth/email/request` | #12 |
+| POST | `/api/auth/email/verify` | #13 |
+| GET | `/api/users/me` | #14 |
+| PATCH | `/api/users/me` | #15 |
+| PATCH | `/api/users/me/workspace` | #16 |
 
 ### チーム
 
-| Method | Path | 内容 |
-|--------|------|------|
-| POST | `/api/teams` | チーム作成 |
-| POST | `/api/teams/join` | team_code + team_password で参加 |
-| GET | `/api/teams/me` | 所属チーム |
+| Method | Path | issue |
+|--------|------|-------|
+| POST | `/api/teams` | #17 |
+| GET | `/api/teams` | #18 |
+| POST | `/api/teams/join` | #19 |
+| GET | `/api/teams/:id/join-requests` | #20 |
+| POST | `/api/teams/:id/join-requests/:requestId/approve` | #21 |
+| POST | `/api/teams/:id/join-requests/:requestId/reject` | #22 |
 
-### 対戦相手
+`POST /api/teams` はパスワードあり / なしを選べる。`POST /api/teams/join` は、パスワードありチームだけパスワードを検証する。
 
-| Method | Path | 内容 |
-|--------|------|------|
-| GET/POST | `/api/opponent-schools` | 対戦校一覧 / 作成 |
-| GET/POST | `/api/opponent-schools/:id/pitchers` | 相手投手 |
-| GET/POST | `/api/opponent-schools/:id/batters` | 相手打者 |
+### 対戦部屋
 
-### 試合と投球
+| Method | Path | issue |
+|--------|------|-------|
+| GET | `/api/rooms` | #23 |
+| POST | `/api/rooms` | #24 |
+| GET | `/api/rooms/:id` | #25 |
+| PATCH | `/api/rooms/:id` | #26 |
+| POST | `/api/rooms/join` | #27 |
+| GET | `/api/rooms/:id/join-requests` | #28 |
+| POST | `/api/rooms/:id/join-requests/:requestId/approve` | #29 |
+| POST | `/api/rooms/:id/join-requests/:requestId/reject` | #30 |
 
-| Method | Path | 内容 |
-|--------|------|------|
-| GET/POST | `/api/games` | 試合一覧 / 作成 |
-| GET | `/api/games/:id` | 試合詳細 |
-| GET/POST | `/api/games/:id/pitches` | 投球ログ |
+`GET /api/rooms` は `room_type` で絞る。未指定なら `opponent` だけ返す。`POST /api/rooms` は `room_type` 未指定なら `opponent`。
+
+### 相手選手
+
+| Method | Path | issue |
+|--------|------|-------|
+| GET | `/api/rooms/:id/players` | #31 |
+| POST | `/api/rooms/:id/players` | #32 |
+| PATCH | `/api/rooms/:id/players/:playerId` | #33 |
+| DELETE | `/api/rooms/:id/players/:playerId` | #34 |
+| POST | `/api/rooms/:id/players/copy` | #35 |
+
+複製は `:id` がコピー先。ボディで `source_player_id` を渡す。同一の背番号は認める。追加・編集・複製で重複があれば保存し、UI で知らせる。API は重複の有無を返す。
+
+### 試合と記録
+
+| Method | Path | issue |
+|--------|------|-------|
+| GET | `/api/rooms/:id/games` | #36 |
+| POST | `/api/rooms/:id/games` | #37 |
+| GET | `/api/games/:id` | #38 |
+| PATCH | `/api/games/:id` | #39 |
+| PUT | `/api/games/:id/lineups` | #40 |
+| POST | `/api/games/:id/recording-players` | #41 |
+| GET | `/api/games/:id/pitches` | #42 |
+| POST | `/api/games/:id/pitches` | #43 |
+| POST | `/api/games/:id/undo` | #44 |
+| POST | `/api/games/:id/events` | #45 |
+
+試合を変える更新は `games.version` が一致したときだけ成功させる。成功したら部屋の `updated_at` を進める。
 
 ### 分析
 
-| Method | Path | 内容 |
-|--------|------|------|
-| POST | `/api/analyses` | Gemini で分析を実行して保存 |
-| GET | `/api/analyses/:id` | 分析結果取得 |
+| Method | Path | issue |
+|--------|------|-------|
+| GET | `/api/rooms/:id/analyses` | #46 |
+| POST | `/api/rooms/:id/analyses` | #47 |
+| GET | `/api/analyses/:id` | #48 |
 
-自チーム選手モデルを追加した場合は、その CRUD も必要になる。
+### 後回し枠
+
+画面優先度は後。着手前にエンドポイント単位へ分けてよい。
+
+| 内容 | issue |
+|------|-------|
+| 自チーム分析の選手・部屋 | #49 |
+| 対戦相手の対戦相手との関連付け | #50 |
+| プッシュ通知 | #51 |
+| 操作ログ | #52 |
+| オフライン下書きの同期 | #53 |
 
 ## 実装時の置き場所
 
